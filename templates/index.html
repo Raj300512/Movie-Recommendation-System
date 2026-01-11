@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎬 Movie Recommendation System</h2>
+
+    <form method="POST">
+        <input
+            list="movies"
+            name="movie"
+            placeholder="Search or select a movie"
+            value="{{ movie }}"
+            required
+        >
+
+        <datalist id="movies">
+            {% for title in movie_titles %}
+                <option value="{{ title }}"></option>
+            {% endfor %}
+        </datalist>
+
+        <button type="submit">Recommend</button>
+    </form>
+
+    <hr>
+
+    <h3>Recommended Movies</h3>
+
+    {% if recommendations %}
+        <ul>
+            {% for m in recommendations %}
+                <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No recommendations yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
